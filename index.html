@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ffe29f,#ffa99f);
+  overflow-x:hidden;
+}
+
+/* TAP OVERLAY */
+#tapOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.25);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  text-align:center;
+}
+
+#tapOverlay h2{
+  color:white;
+  margin-bottom:15px;
+}
+
+#tapOverlay button{
+  padding:14px 28px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:14px;
+  background:#ff6ec7;
+  color:white;
+  cursor:pointer;
+}
+
+/* CONTENT */
+.mainContent{
+  display:none;
+  padding-top:40px;
+}
+
+section{
+  min-height:100vh;
+  padding:60px 5%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1{font-size:3rem;}
+h2{margin:15px 0;}
+
+/* BIGGER IMAGE */
+.photo{
+  max-width:520px;
+  margin:25px auto 10px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+
+.photo img{
+  width:100%;
+  display:block;
+}
+
+/* SCROLL HINT */
+.scrollHint{
+  margin-top:15px;
+  font-size:1.1rem;
+  opacity:0.8;
+  animation:upDown 1.5s infinite;
+}
+
+@keyframes upDown{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(8px);}
+  100%{transform:translateY(0);}
+}
+
+/* LETTER */
+section p{
+  max-width:550px;
+  font-size:1.2rem;
+  line-height:1.7;
+  background:rgba(255,255,255,0.8);
+  padding:25px;
+  border-radius:20px;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:6px;
+  height:16px;
+  top:-20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* BALLOON FLOAT */
+@keyframes floatUp{
+  from{transform:translateY(120vh);}
+  to{transform:translateY(-140vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="birthdaySong" src="birthday.mp3" loop></audio>
+
+<div id="tapOverlay">
+  <h2>Tap to Open 🎉</h2>
+  <button id="openBtn">Open Birthday Website</button>
+</div>
+
+<div class="mainContent">
+
+<section>
+  <h1>Happy Birthday 🎉</h1>
+  <h2>To Rahul 💙</h2>
+
+  <div class="photo">
+    <img src="birthday.jpg" alt="Birthday Image">
+  </div>
+
+  <div class="scrollHint">Scroll down ↓</div>
+</section>
+
+<section>
+  <h2>Birthday Letter 💌</h2>
+  <p>
+    Happy Birthday Rahul 🥳🥳<br><br>
+
+    Happy birthday to our cute<br>
+    dance partner and an amazing<br>
+    friend! Being in the same dance<br>
+    group with you has given us<br>
+    countless memories – practice sessions,<br>
+    laughter, mistakes and performance<br>
+    we will never forget.<br><br>
+
+    We made a lot of<br>
+    memories in this one month and<br>
+    they are going to be everyone's<br>
+    favorite!<br><br>
+
+    So Happy birthday to you<br>
+    Rahul aka Rehman Dakait ❤️
+  </p>
+</section>
+
+</div>
+
+<script>
+const overlay=document.getElementById("tapOverlay");
+const btn=document.getElementById("openBtn");
+const main=document.querySelector(".mainContent");
+const song=document.getElementById("birthdaySong");
+
+btn.onclick=()=>{
+  overlay.style.display="none";
+  main.style.display="block";
+  song.play();
+  startEffects();
+};
+
+function startEffects(){
+  const colors=["red","blue","orange","pink","purple","green"];
+
+  for(let i=0;i<12;i++){
+    const wrapper=document.createElement("div");
+    wrapper.style.position="fixed";
+    wrapper.style.left=Math.random()*100+"vw";
+    wrapper.style.animation=`floatUp ${6+Math.random()*5}s linear infinite`;
+
+    const balloon=document.createElement("div");
+    balloon.style.width="60px";
+    balloon.style.height="85px";
+    balloon.style.background=
+      `radial-gradient(circle at 30% 30%, rgba(255,255,255,0.6), ${colors[Math.floor(Math.random()*colors.length)]})`;
+    balloon.style.borderRadius="50% 50% 50% 50% / 60% 60% 40% 40%";
+    balloon.style.position="relative";
+
+    const string=document.createElement("div");
+    string.style.width="2px";
+    string.style.height="70px";
+    string.style.background="#555";
+    string.style.position="absolute";
+    string.style.left="50%";
+    string.style.bottom="-70px";
+    string.style.transform="translateX(-50%)";
+
+    balloon.appendChild(string);
+    wrapper.appendChild(balloon);
+    document.body.appendChild(wrapper);
+  }
+
+  setInterval(()=>{
+    for(let i=0;i<12;i++){
+      const c=document.createElement("div");
+      c.className="confetti";
+      c.style.left=Math.random()*100+"vw";
+      c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+      c.style.animationDuration=3+Math.random()*3+"s";
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),6000);
+    }
+  },400);
+}
+</script>
+
+</body>
+</html>
